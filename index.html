@@ -757,7 +757,7 @@
           <div class="blog-grid" id="blogGridContainer"></div>
         </div>
 
-        <div class="vendor-invite-box">
+        <div class="vendor-invite-box" style="display:none;">
           <div class="v-media" id="vendorBoxMedia">🏪</div>
           <h4 id="txtVendorBoxTitle">فروشندگان و ارائه‌دهندگان خدمات</h4>
           <p id="txtVendorBoxDesc">فروشگاه اختصاصی خود را ثبت کنید یا اگر فروشگاهی ندارید و فقط یک کالا یا خدمت برای عرضه دارید، با نام کاربری دلخواه ثبت‌نام کرده و به پنل فروشگاه خود وارد شوید.</p>
@@ -772,7 +772,7 @@
   </section>
 
   <!-- ==================== BUSINESS OWNER COMPLAINT SECTION ==================== -->
-  <section class="section-block" id="businessComplaintSection" data-sec-key="complaints">
+  <section class="section-block" id="businessComplaintSection" data-sec-key="complaints" style="display:none;">
     <div class="container">
       <div class="complaint-section-card">
         <div class="section-header" style="margin-bottom:12px;">
@@ -886,7 +886,7 @@
 
       <div class="footer-bottom">
         <span id="txtCopyright">© ۱۴۰۵ کلیه حقوق برای فروشگاه اینترنتی <strong>بوم چاش (boomchash.ir)</strong> محفوظ است.</span>
-        <span id="txtFooterSubNote">طراحی مقیاس‌پذیر برای فروش مستقیم و بازارگاه چندفروشندگی</span>
+        <span id="txtFooterSubNote">فروشگاه اینترنتی عرضه مستقیم محصولات طبیعی و ارگانیک</span>
       </div>
     </div>
   </footer>
@@ -1899,8 +1899,8 @@
     const sbClient = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
     const ADMIN_CREDENTIALS = {
-      email: "mojtabatashakor32@gmail.com",
-      password: "Mt@137347"
+      email: "example123@mail.com",
+      password: "Ab@12345"
     };
 
     const TRANSLATIONS = {
@@ -2061,7 +2061,7 @@
       { id: 'nav2', label: 'پرفروش‌ترین‌ها', href: '#bestSellerSection' },
       { id: 'nav3', label: 'تازه‌رسیده‌ها', href: '#newArrivalsSection' },
       { id: 'nav4', label: 'کالاهای اساسی', href: '#essentialSection' },
-      { id: 'nav5', label: '🏪 فروشندگان و ارائه‌دهندگان خدمات', href: 'modal:vendorPortalModal', isGreen: true }
+
     ];
 
     let NAV_ITEMS = JSON.parse(localStorage.getItem('boomchash_nav_items') || 'null') || [...DEFAULT_NAV_ITEMS];
@@ -2228,7 +2228,7 @@ function renderBrandsAndBanners() {
           <li><a href="#topSaverSection">پیشنهادهای شگفت‌انگیز</a></li>
           <li><a href="#bestSellerSection">پرفروش‌ترین محصولات</a></li>
           <li><a href="#newArrivalsSection">تازه‌ترین کالاها</a></li>
-          <li><a href="javascript:void(0)" onclick="openVendorPortalModal()">فروشندگان و ارائه‌دهندگان خدمات (ثبت فروشگاه)</a></li>
+          <li><a href="javascript:void(0)" onclick="openVendorPortalModal()">تماس و پشتیبانی فروشگاه بوم چاش</a></li>
         `;
       }
 
@@ -3034,7 +3034,7 @@ function renderBrandsAndBanners() {
           <button class="wish-btn ${isWished ? 'active' : ''}" onclick="toggleWishlist(${p.product_id})" title="علاقه‌مندی">${isWished ? '♥' : '♡'}</button>
           <div>
             <div class="product-thumb" onclick="openProductPreview(${p.product_id})">${renderMediaThumb(p.images[0])}</div>
-            <div class="vendor-label" style="cursor:pointer; color:#0369a1; font-weight:bold;" data-vid="${p.vendor_id}" data-vname="${encodeURIComponent(p.vendor_name || '')}" onclick="openPublicStorefront(this.dataset.vid, decodeURIComponent(this.dataset.vname || ''))" title="مشاهده صفحه فروشگاه و نظرات مشتریان">🏪 ${p.vendor_name}</div>
+            <div class="vendor-label" style="cursor:pointer; color:#0369a1; font-weight:bold;" data-vid="${p.vendor_id}" data-vname="${encodeURIComponent(p.vendor_name || '')}" onclick="openPublicStorefront(this.dataset.vid, decodeURIComponent(this.dataset.vname || ''))" title="مشاهده صفحه فروشگاه و نظرات مشتریان">🏪 فروشگاه بوم چاش</div>
             <div class="product-title" onclick="openProductPreview(${p.product_id})">${p.product_name}</div>
             ${p.attrs && Object.keys(p.attrs).length ? `<div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px;">${Object.entries(p.attrs).slice(0, 2).map(([k, v]) => `<span style="background:#f1f5f9; color:#0f172a; border:1px solid #e2e8f0; border-radius:4px; padding:1px 6px; font-size:10px; font-weight:bold;">${k}: ${v}</span>`).join('')}</div>` : ''}
             <div class="rating-row">${renderStarsInline(p.rating)} <span>(${toPersianDigits(Number(p.rating || 5).toFixed(1))} | ${toPersianDigits(p.reviews)} دیدگاه)</span></div>
@@ -3380,7 +3380,7 @@ function renderBrandsAndBanners() {
             <p style="font-size:12px; color:var(--text-secondary); margin:5px 0 6px; line-height:1.6;">${p.description}</p>
             ${(p.subgroup || p.leaf) ? `<div style="font-size:11px; color:#0369a1; margin-bottom:4px;">📂 دسته‌بندی: <strong>${p.subgroup || ''}</strong>${p.leaf ? ` › <strong>${p.leaf}</strong>` : ''}</div>` : ''}
             ${p.attrs && Object.keys(p.attrs).length ? `<div style="display:flex; flex-wrap:wrap; gap:6px; margin:6px 0;">${Object.entries(p.attrs).map(([k, v]) => `<span style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:2px 8px; font-size:11px;"><strong>${k}:</strong> ${v}</span>`).join('')}</div>` : ''}
-            <div style="font-size:11px; color:var(--text-muted);">🏪 فروشگاه / تأمین‌کننده: <a href="javascript:void(0)" data-vid="${p.vendor_id}" data-vname="${encodeURIComponent(p.vendor_name || '')}" onclick="closeModal('productModal'); openPublicStorefront(this.dataset.vid, decodeURIComponent(this.dataset.vname || ''))" style="color:#0066c0; font-weight:bold; text-decoration:underline;">${p.vendor_name} (مشاهده صفحه و نظرات فروشگاه)</a> | موجودی: ${toPersianDigits(p.stock)}</div>
+            <div style="font-size:11px; color:var(--text-muted);">🏪 فروشگاه: <a href="javascript:void(0)" data-vid="${p.vendor_id}" data-vname="${encodeURIComponent(p.vendor_name || '')}" onclick="closeModal('productModal'); openPublicStorefront(this.dataset.vid, decodeURIComponent(this.dataset.vname || ''))" style="color:#0066c0; font-weight:bold; text-decoration:underline;">${p.vendor_name} </a> | موجودی: ${toPersianDigits(p.stock)}</div>
           </div>
         </div>
 
