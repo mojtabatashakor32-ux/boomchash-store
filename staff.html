@@ -160,11 +160,12 @@
     </p>
     <form id="opLoginForm" onsubmit="handleOperatorLogin(event)">
       <label class="field-label" for="opLoginUsername">شناسه / نام کاربری اپراتور</label>
-      <input class="field-input" id="opLoginUsername" required placeholder="نام کاربری اپراتور را وارد کنید" autocomplete="username" />
+      <input class="field-input" id="opLoginUsername" oninput="clearOpLoginError()" required placeholder="نام کاربری اپراتور را وارد کنید" autocomplete="username" />
 
       <label class="field-label" for="opLoginPassword">رمز عبور</label>
-      <input class="field-input" id="opLoginPassword" type="password" required placeholder="رمز عبور اپراتور" autocomplete="current-password" />
+      <input class="field-input" id="opLoginPassword" oninput="clearOpLoginError()" type="password" required placeholder="رمز عبور اپراتور" autocomplete="current-password" />
 
+      <div id="opLoginAlertBox" style="display:none; background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; padding:10px 12px; border-radius:8px; font-size:12px; font-weight:bold; margin-bottom:12px; line-height:1.7;"></div>
       <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px; font-size:13px;">ورود به پنل پردازش سفارش‌ها</button>
     </form>
   </section>
@@ -304,15 +305,42 @@
       document.getElementById('opRegisterForm').style.display = mode === 'register' ? 'block' : 'none';
     }
 
+    function showOpLoginError(msg) {
+      const box = document.getElementById('opLoginAlertBox');
+      if (box) {
+        box.innerHTML = '⚠️ ' + msg;
+        box.style.display = 'block';
+        if (typeof box.scrollIntoView === 'function') {
+          box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+      try { window.alert(msg); } catch (_) {}
+    }
+
+    function clearOpLoginError() {
+      const box = document.getElementById('opLoginAlertBox');
+      if (box) {
+        box.textContent = '';
+        box.style.display = 'none';
+      }
+    }
+
     function handleOperatorLogin(e) {
-      e.preventDefault();
-      const username = document.getElementById('opLoginUsername').value.trim();
-      const password = document.getElementById('opLoginPassword').value;
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      clearOpLoginError();
+      const username = (document.getElementById('opLoginUsername')?.value || '').trim();
+      const password = (document.getElementById('opLoginPassword')?.value || '');
+
+      if (!username || !password) {
+        showOpLoginError('لطفاً هم نام کاربری و هم رمز عبور را وارد کنید.');
+        return;
+      }
 
       const ops = getOperators();
-      const found = ops.find(o => o.username.toLowerCase() === username.toLowerCase() && o.password === password);
+      const found = ops.find(o => String(o.username || '').trim().toLowerCase() === username.toLowerCase() && String(o.password || '') === password);
       if (!found) {
-        return alert('شناسه کاربری یا رمز عبور اپراتور صحیح نیست.');
+        showOpLoginError('نام کاربری یا رمز عبور اپراتور اشتباه است.');
+        return;
       }
       setActiveOperator(found);
       loadAndRenderOrders();
@@ -708,8 +736,7 @@
 
       const csvContent = '﻿' + [header, ...rows]
         .map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(','))
-        .join('
-');
+        .join('\n');
 
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
@@ -728,6 +755,10 @@
     });
 
     // Initial Boot
+    const opFormEl = document.getElementById('opLoginForm');
+    if (opFormEl) {
+      opFormEl.addEventListener('submit', handleOperatorLogin);
+    }
     refreshAuthUI();
     if (getActiveOperator()) {
       loadAndRenderOrders();
